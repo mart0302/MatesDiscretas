@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Conjuntos y Relaciones</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <h1>Analizador de Conjuntos y Relaciones</h1>
+            <p class="subtitle">Ingresa un conjunto y sus relaciones para analizar sus propiedades y visualizar sus representaciones</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-database"></i> Datos de Entrada</h2>
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="conjunto"><i class="fas fa-list"></i> Conjunto (elementos separados por coma):</label>
+                    <input type="text" id="conjunto" placeholder="Ej: 1,2,3,4">
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Ingresa los elementos del conjunto separados por comas
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="relaciones"><i class="fas fa-project-diagram"></i> Relaciones (pares separados por coma):</label>
+                    <textarea id="relaciones" rows="3" placeholder="Ej: (1,1),(1,2),(2,1)"></textarea>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Ingresa pares ordenados en formato (a,b) separados por comas
+                    </div>
+                </div>
+            </div>
+            
+            <button id="analizar-btn">
+                <i class="fas fa-calculator"></i> Analizar Conjunto y Relaciones
+                <span id="spinner" class="spinner hidden"></span>
+            </button>
+
+            <div class="examples">
+                <h3 class="examples-title">Ejemplos rápidos:</h3>
+                <div class="example-buttons">
+                    <button class="example-btn" data-example="equivalencia">Relación de Equivalencia</button>
+                    <button class="example-btn" data-example="orden">Relación de Orden</button>
+                    <button class="example-btn" data-example="simetrica">Relación Simétrica</button>
+                    <button class="example-btn" data-example="reflexiva">Relación Reflexiva</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-chart-line"></i> Resultados del Análisis</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="propiedades">
+                    <i class="fas fa-check-circle"></i> Propiedades
+                </div>
+                <div class="tab" data-tab="matriz">
+                    <i class="fas fa-table"></i> Matriz
+                </div>
+                <div class="tab" data-tab="grafo">
+                    <i class="fas fa-project-diagram"></i> Grafo
+                </div>
+                <div class="tab" data-tab="hasse">
+                    <i class="fas fa-sitemap"></i> Diagrama de Hasse
+                </div>
+                <div class="tab" data-tab="clases">
+                    <i class="fas fa-object-group"></i> Clases de Equivalencia
+                </div>
+            </div>
+            
+            <div id="propiedades" class="tab-content active">
+                <h3>Propiedades de la Relación</h3>
+                <div id="propiedades-list"></div>
+            </div>
+            
+            <div id="matriz" class="tab-content">
+                <h3>Matriz de la Relación</h3>
+                <div id="matriz-container"></div>
+            </div>
+            
+            <div id="grafo" class="tab-content">
+                <h3>Grafo de la Relación</h3>
+                <div id="grafo-container" class="visualization"></div>
+            </div>
+            
+            <div id="hasse" class="tab-content">
+                <h3>Diagrama de Hasse</h3>
+                <div id="hasse-container" class="visualization"></div>
+            </div>
+            
+            <div id="clases" class="tab-content">
+                <h3>Clases de Equivalencia</h3>
+                <div id="clases-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Analizador de Conjuntos y Relaciones</p>
+            <br><p>Martin Alejandro Ojeda Jiménez</p>
+        </div>
+    </footer>
+
+    <script src="srcipt.js"></script>
+</body>
+</html>
